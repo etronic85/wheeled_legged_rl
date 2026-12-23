@@ -1,0 +1,136 @@
+<mujoco model="wheeled_legged_stage3">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="true"/>
+
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="135" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="chassis_mat" rgba="0.2 0.45 0.75 1"/>
+    <material name="leg_mat" rgba="0.75 0.75 0.78 1"/>
+    <material name="wheel_mat" rgba="0.15 0.15 0.17 1"/>
+    <material name="accent_mat" rgba="0.9 0.35 0.15 1"/>
+  </asset>
+
+  <default>
+    <geom contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001"/>
+    <joint damping="0.1"/>
+  </default>
+
+  <worldbody>
+    <light pos="0 0 3.0" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="groundplane"
+          contype="1" conaffinity="1" condim="4" friction="1.5 0.05 0.005" solref="0.01 1"/>
+
+    <!-- Robot Base / Chassis (~0.65 kg) -->
+    <body name="chassis" pos="0 0 0.2756">
+      <freejoint name="root"/>
+      <geom name="chassis_geom" type="box" size="0.05 0.07 0.04" mass="0.65"
+            material="chassis_mat" contype="1" conaffinity="1"/>
+      <!-- Visual front indicator -->
+      <geom name="chassis_front" type="box" pos="0.052 0 0.01" size="0.005 0.03 0.015"
+            mass="0.0" material="accent_mat" contype="0" conaffinity="0"/>
+      <site name="imu_site" pos="0 0 0" size="0.01" rgba="1 0 0 1"/>
+
+      <!-- Left Leg -->
+      <body name="thigh_L" pos="0 0.085 -0.02">
+        <joint name="hip_L" type="hinge" axis="0 1 0" range="-0.8 0.8" limited="true"
+               armature="0.002" damping="0.1"/>
+        <geom name="thigh_L_geom" type="capsule" fromto="0 0 0 0 0 -0.12" size="0.014"
+              mass="0.10" material="leg_mat" contype="1" conaffinity="1"/>
+
+        <body name="shin_L" pos="0 0 -0.12">
+          <joint name="knee_L" type="hinge" axis="0 1 0" range="0.2 1.8" limited="true"
+                 armature="0.002" damping="0.1"/>
+          <geom name="shin_L_geom" type="capsule" fromto="0 0 0 0 0 -0.12" size="0.012"
+                mass="0.08" material="leg_mat" contype="1" conaffinity="1"/>
+
+          <body name="wheel_L" pos="0 0.025 -0.12">
+            <joint name="wheel_L" type="hinge" axis="0 1 0" limited="false"
+                   armature="0.0005" damping="0.005"/>
+            <geom name="wheel_L_geom" type="cylinder" size="0.045 0.0125"
+                  quat="0.7071068 0.7071068 0 0" mass="0.08" material="wheel_mat"
+                  contype="1" conaffinity="1" condim="4" friction="1.5 0.05 0.005" solref="0.01 1"/>
+            <!-- Visual spoke marker to see wheel rotation -->
+            <geom name="wheel_L_marker" type="box" pos="0.02 0.013 0" size="0.018 0.002 0.004"
+                  mass="0.0" material="accent_mat" contype="0" conaffinity="0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Right Leg -->
+      <body name="thigh_R" pos="0 -0.085 -0.02">
+        <joint name="hip_R" type="hinge" axis="0 1 0" range="-0.8 0.8" limited="true"
+               armature="0.002" damping="0.1"/>
+        <geom name="thigh_R_geom" type="capsule" fromto="0 0 0 0 0 -0.12" size="0.014"
+              mass="0.10" material="leg_mat" contype="1" conaffinity="1"/>
+
+        <body name="shin_R" pos="0 0 -0.12">
+          <joint name="knee_R" type="hinge" axis="0 1 0" range="0.2 1.8" limited="true"
+                 armature="0.002" damping="0.1"/>
+          <geom name="shin_R_geom" type="capsule" fromto="0 0 0 0 0 -0.12" size="0.012"
+                mass="0.08" material="leg_mat" contype="1" conaffinity="1"/>
+
+          <body name="wheel_R" pos="0 -0.025 -0.12">
+            <joint name="wheel_R" type="hinge" axis="0 1 0" limited="false"
+                   armature="0.0005" damping="0.005"/>
+            <geom name="wheel_R_geom" type="cylinder" size="0.045 0.0125"
+                  quat="0.7071068 0.7071068 0 0" mass="0.08" material="wheel_mat"
+                  contype="1" conaffinity="1" condim="4" friction="1.5 0.05 0.005" solref="0.01 1"/>
+            <!-- Visual spoke marker to see wheel rotation -->
+            <geom name="wheel_R_marker" type="box" pos="0.02 -0.013 0" size="0.018 0.002 0.004"
+                  mass="0.0" material="accent_mat" contype="0" conaffinity="0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Leg servos: MG996R -->
+    <position name="hip_L_act" joint="hip_L" kp="25" forcerange="-1.08 1.08" ctrlrange="-0.8 0.8"/>
+    <position name="knee_L_act" joint="knee_L" kp="25" forcerange="-1.08 1.08" ctrlrange="0.2 1.8"/>
+    <position name="hip_R_act" joint="hip_R" kp="25" forcerange="-1.08 1.08" ctrlrange="-0.8 0.8"/>
+    <position name="knee_R_act" joint="knee_R" kp="25" forcerange="-1.08 1.08" ctrlrange="0.2 1.8"/>
+
+    <!-- Wheel DC motors: JGA25-370 -->
+    <motor name="wheel_L_act" joint="wheel_L" ctrlrange="-1 1" gear="0.30"/>
+    <motor name="wheel_R_act" joint="wheel_R" ctrlrange="-1 1" gear="0.30"/>
+  </actuator>
+
+  <sensor>
+    <!-- Chassis IMU -->
+    <framequat name="imu_quat" objtype="site" objname="imu_site"/>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <accelerometer name="imu_acc" site="imu_site"/>
+
+    <!-- Leg joint encoders -->
+    <jointpos name="hip_L_pos" joint="hip_L"/>
+    <jointvel name="hip_L_vel" joint="hip_L"/>
+    <jointpos name="knee_L_pos" joint="knee_L"/>
+    <jointvel name="knee_L_vel" joint="knee_L"/>
+    <jointpos name="hip_R_pos" joint="hip_R"/>
+    <jointvel name="hip_R_vel" joint="hip_R"/>
+    <jointpos name="knee_R_pos" joint="knee_R"/>
+    <jointvel name="knee_R_vel" joint="knee_R"/>
+
+    <!-- Wheel encoders -->
+    <jointvel name="wheel_L_vel" joint="wheel_L"/>
+    <jointvel name="wheel_R_vel" joint="wheel_R"/>
+  </sensor>
+
+  <keyframe>
+    <!-- Flexed balanced posture: hip=-0.5 rad, knee=1.0 rad -> wheels directly under chassis (x=0), z=0.2756 -->
+    <key name="home"
+         qpos="0 0 0.2756 1 0 0 0 -0.5 1.0 0 -0.5 1.0 0"
+         ctrl="-0.5 1.0 -0.5 1.0 0 0"/>
+  </keyframe>
+</mujoco>

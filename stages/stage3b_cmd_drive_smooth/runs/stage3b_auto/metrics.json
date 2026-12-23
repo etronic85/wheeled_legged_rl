@@ -1,0 +1,74 @@
+{
+  "total_steps": 1050,
+  "total_reward": 3278.29,
+  "falls": 0,
+  "video_path": "/home/macevedo/wheeled_legged_rl/stage3b_cmd_drive_smooth/runs/stage3b_auto/eval_auto.mp4",
+  "phases": {
+    "QUIETO": {
+      "steps": 150,
+      "v_x_cmd": 0.0,
+      "v_x_mean": -0.039,
+      "yaw_rate_cmd": 0.0,
+      "yaw_rate_mean": -0.093,
+      "yaw_rate_abs_mean": 0.32,
+      "target_height": 0.275,
+      "height_mean": 0.276,
+      "pitch_abs_mean_deg": 3.37
+    },
+    "AVANZAR": {
+      "steps": 200,
+      "v_x_cmd": 0.45,
+      "v_x_mean": 0.351,
+      "yaw_rate_cmd": 0.0,
+      "yaw_rate_mean": -0.018,
+      "yaw_rate_abs_mean": 0.359,
+      "target_height": 0.275,
+      "height_mean": 0.276,
+      "pitch_abs_mean_deg": 4.61
+    },
+    "GIRAR IZQ": {
+      "steps": 200,
+      "v_x_cmd": 0.25,
+      "v_x_mean": 0.214,
+      "yaw_rate_cmd": 1.0,
+      "yaw_rate_mean": 0.57,
+      "yaw_rate_abs_mean": 0.746,
+      "target_height": 0.275,
+      "height_mean": 0.275,
+      "pitch_abs_mean_deg": 4.05
+    },
+    "AGACHARSE": {
+      "steps": 175,
+      "v_x_cmd": 0.0,
+      "v_x_mean": 0.051,
+      "yaw_rate_cmd": 0.0,
+      "yaw_rate_mean": 0.122,
+      "yaw_rate_abs_mean": 0.421,
+      "target_height": 0.235,
+      "height_mean": 0.237,
+      "pitch_abs_mean_deg": 5.08
+    },
+    "ESTIRARSE": {
+      "steps": 150,
+      "v_x_cmd": 0.0,
+      "v_x_mean": -0.001,
+      "yaw_rate_cmd": 0.0,
+      "yaw_rate_mean": -0.146,
+      "yaw_rate_abs_mean": 0.347,
+      "target_height": 0.295,
+      "height_mean": 0.291,
+      "pitch_abs_mean_deg": 3.4
+    },
+    "FRENAR": {
+      "steps": 175,
+      "v_x_cmd": 0.0,
+      "v_x_mean": -0.016,
+      "yaw_rate_cmd": 0.0,
+      "yaw_rate_mean": 0.108,
+      "yaw_rate_abs_mean": 0.334,
+      "target_height": 0.275,
+      "height_mean": 0.28,
+      "pitch_abs_mean_deg": 3.71
+    }
+  }
+}

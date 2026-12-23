@@ -1,0 +1,72 @@
+{
+  "params": {
+    "before": {
+      "xml": "/home/macevedo/Robots2027/wheeled_legged_rl/assets/wheeled_legged.xml",
+      "leg_kp": 25.0,
+      "leg_kv": 0.0,
+      "leg_action_scale_rad": [
+        0.35,
+        0.75,
+        0.35,
+        0.75
+      ]
+    },
+    "after": {
+      "xml": "/home/macevedo/Robots2027/wheeled_legged_rl/assets/wheeled_legged_stage10_soft_kp.xml",
+      "leg_kp": 17.5,
+      "leg_kv": 1.14,
+      "kv_over_kp": 0.0651,
+      "leg_action_scale_rad": [
+        0.14,
+        0.14,
+        0.14,
+        0.14
+      ]
+    }
+  },
+  "baseline_stage3b": {
+    "name": "Stage 3b Baseline",
+    "duration_s": 10.0,
+    "steps": 500,
+    "total_reward": 1654.62,
+    "falls": 0,
+    "distance_m": 1.751,
+    "v_x_mean_mps": 0.168,
+    "v_x_mae_mps": 0.072,
+    "yaw_rate_mae_rads": 0.483,
+    "roll_abs_mean_deg": 1.19,
+    "roll_max_abs_deg": 4.16,
+    "pitch_abs_mean_deg": 4.31,
+    "pitch_max_abs_deg": 12.76,
+    "height_mean_m": 0.2658,
+    "height_mae_m": 0.0037,
+    "leg_torque_rms_nm": 0.9977,
+    "leg_torque_sat_pct": 82.55,
+    "wheel_torque_rms_nm": 0.631,
+    "smoothness_mean_abs_da": 0.7096,
+    "leg_smoothness_mean_abs_da": 0.7409
+  },
+  "stage10_soft_kp": {
+    "name": "Stage 10 Soft-Kp",
+    "duration_s": 10.0,
+    "steps": 500,
+    "total_reward": 2318.17,
+    "falls": 0,
+    "distance_m": 1.765,
+    "v_x_mean_mps": 0.166,
+    "v_x_mae_mps": 0.052,
+    "yaw_rate_mae_rads": 0.061,
+    "roll_abs_mean_deg": 0.19,
+    "roll_max_abs_deg": 0.61,
+    "pitch_abs_mean_deg": 2.17,
+    "pitch_max_abs_deg": 5.42,
+    "height_mean_m": 0.2769,
+    "height_mae_m": 0.0119,
+    "leg_torque_rms_nm": 0.263,
+    "leg_torque_sat_pct": 0.0,
+    "wheel_torque_rms_nm": 0.2263,
+    "smoothness_mean_abs_da": 0.0353,
+    "leg_smoothness_mean_abs_da": 0.0321
+  },
+  "video_path": "/home/macevedo/Robots2027/wheeled_legged_rl/stages/stage10_soft_kp/runs/20261222_220700_soft_kp/media/benchmark_10s.mp4"
+}
